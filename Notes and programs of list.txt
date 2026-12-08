@@ -1,0 +1,432 @@
+List
+1. List is composite data type in Python
+2. It is collection of elements of same or different data types enclosed inside []
+3. In list we are allowed to have duplicate elements
+e.g.
+a=[10,11,2,10,5,2,'abc',14.9,21,'xyz',True]
+The above is list containing elements of integer or float or string type. Here there are 2 elements with same value 10, 2 elements with same value 2 but they are considered as different elements.
+
+4. In list insertion order of elements is maintained.So we can use indexing on list
+5. Index is location or position of element in list. There are 2 types of indexes...positive index/negative index
+6. Positive index counting starts from 0 and for positive index we must go left to right in list. As we go from left to right in list positive index counting increases by 1. 
+a=[10,11,2,10,5,2,'abc',14.9,21,'xyz',True]
+Here 10 has positive index 0,11 has index 1,2 has index 2....
+
+7. Negative index counting starts from -1 and for negative index we go from right to left in list. As we go from right to left in list negative index decreases by 1. 
+a=[10,11,2,10,5,2,'abc',14.9,21,'xyz',True]
+True has negative index -1,xyz has index -2,21 has index -3 etc
+
+e.g.
+a=[10,11,2,10,5,2,'abc',14.9,21,'xyz',True]
+print(a[5])....2
+print(a[8])....21
+print(a[4]).....5
+print(a[-4])...14.9
+print(a[-8])...10
+print(a[-11])...10
+print(a[99])....runtime error IndexError
+print(a[-45])...runtime error
+
+
+
+Question What is output?
+a=[15,21,'abc def',15.9,23,27,41.5,True,False,11]
+print(a[5])
+print(a[9])
+print(a[11])
+print(a[-7])
+print(a[-10])
+print(a[-12])
+print(a[-5])
+print(a[45])
+print(a[-90])
+
+
+
+8. Slicing
+Slicing means extracting multiple elements at once from list.
+Syntax:
+listvariable[startindex:end index]
+This extracts elements from start index to endindex-1
+
+a=[10,11,2,10,5,2,'abc',14.9,21,'xyz',True]
+print(a[1:6])...[11,2,10,5,2]
+This extracts elements from index 1 to index 6-1=5, means from index 1 to index 5 and it returns elements as list.
+
+print(a[4:9])...[5, 2, 'abc', 14.9, 21]
+print(a[-9:-2])....[2,10,5,2,'abc',14.9,21]
+print(a[-11:-1])...[10,11,2,10,5,2,'abc',14.9,21,'xyz']
+print(a[9:4])....[]
+print(a[-2:-10])...[]
+In slicing if 1st indx is greater than 2nd index it doesn't give runtime error but returns empty list
+
+print(a[4:99])...Here even if nd index 99 is out of limits but for slicing it doesn't give error. It will extract elements from index 4 to last index.Output:[5,2,'abc',14.9,21,'xyz',True]
+
+
+print(a[5:])...[2,'abc',14.9,21,'xyz',True]
+If we dont mention a number after : in slicing then it extracts elements from start index to end index. 
+
+
+print(a[:5])....extracts elements from index 0 to index 4. [10,11,2,10,5]
+print(a[:])....entire list
+
+
+
+
+
+
+Extended slicing
+1. The syntax of extended slicing is
+list variable[start index:end index:step count]
+It starts from start index to end index-1 and step count represents no. of elements to be skipped each time. 1 is also subtracted from step count.
+
+a=[10,11,2,10,5,2,'abc',14.9,21,'xyz',True]
+print(a[1:8:4])....[11,2]
+print(a[2:9:2])...[2,5,'abc',21]
+print(a[-10:-2:3])...[11,5,14.9]
+print(a[::-1])...displays list in reverse
+
+
+
+
+a=[11,21,15,'abc','xyz',29,14.8,31,21,17]
+print(a[-8])
+print(a[-12])
+print(a[2:9])
+print(a[5:])
+print(a[:8])
+print(a[3:9:2])
+print(a[-8:-1:3])
+print(a[4:189])
+print(a[179:9])...[] because 1st index is greater than 2nd index
+
+
+
+
+9. List is mutable. This means we can add new elements to list,remove elements from list,sort the list,reverse list etc
+e.g.
+a=[11,21,15,'abc','xyz',29,14.8,31,21,17]
+a.reverse()
+print(a)
+
+Output:
+[17,21,31,14.8,29.....]
+
+
+
+
+
+
+
+
+
+Functions of list:
+1. finding length of list:
+a=[11,21,15,'abc','xyz',29,14.8,31,21,17]
+print(len(a))...10
+
+
+
+2.  Merging of 2 list:
+a=[11,2,8,9,'abc']
+b=[24,8,5]
+c=a+b
+print(c)
+
+
+Output:
+[11,2,8,9,'abc',24,8,5]
+
+
+
+
+3. Adding new element to list
+A. Adding new element to end of list
+a=[11,2,8,9,'abc']
+a.append(21)
+print(a)
+
+Output:
+[11,2,8,9,'abc',21]
+
+append() belongs to list type. So we cann it using doit operator on list variable
+
+B.Adding element to start of list
+a=[11,2,8,9,'abc']
+a.insert(0,21)
+print(a)
+
+Output:
+[21,11,2,8,9,'abc']
+
+
+
+C.Adding element to specific index of list
+a=[11,2,8,9,'abc']
+a.insert(2,23)
+print(a)
+
+
+Output:
+[11,2,23,8,9,'abc']
+
+
+
+
+
+4. Removing element from list
+A. removing element from end of list
+a=[11,2,8,9,'abc']
+b=a.pop()
+print(a,b)
+
+Output:
+[11,2,8,9] abc
+
+a.pop() removes and returns last element from list
+
+B. removing an element at specific index
+a=[11,2,8,9,'abc']
+b=a.pop(2)
+print(a,b)
+
+Output:
+[11,2,9,'abc'] 8
+
+a.pop(2) removes and returns element at index 2. The value of element 8 is returned and stored in b.
+
+
+C. removing specific element using value
+a=[11,2,8,9,'abc']
+b=a.remove(2)
+print(a,b)
+
+a.remove(2) will remove element with value 2 and not element at index 2 and it returns None
+
+Output:
+[11,8,9,'abc'] None
+
+
+a=[11,2,8,9,'abc',2,2]
+
+b=a.remove(2)
+print(a,b)
+
+Output:
+[11,8,9,'abc',2,2,] None
+
+
+
+a=[11,2,8,9,'abc',2,2]
+a.remove(2)
+print(a)
+
+Output:
+[11,8,9,'abc',2,2]
+
+
+
+
+
+
+
+
+5. index(),count()
+a=[11,2,8,9,'abc',2,2]
+print(a.index(2))....1
+print(a.index(18))...runtime error
+print(a.count(2))....3
+
+a.index(2) returns positive index of 1st occurance of 2 from left to right in list a. So output is 1.
+
+a.count(2) returns no. of times 2 has appeared in list a. So output is 3
+
+
+
+
+
+6. sorting,reversing list
+a=[11,2,14.9,5,True,False]
+a.sort()
+print(a)
+
+Output:
+[False,True,2,5,11,14.9]
+
+a.sort() sorts elements of list in ascending order
+
+
+a=[11,2,14.9,5,True,False]
+a.sort(reverse=True)
+print(a)
+
+Output:
+[14.9,11,5,2,True,False]
+
+a.sort(reverse=True) sorts the elements of list in descending order
+
+
+a=['x','a','d','c']
+a.sort()
+print(a)
+
+Output:
+['a','c','d','x']
+
+
+a=['xyz','abhay','dog','cat']
+a.sort()
+print(a)
+
+
+Output:
+['abhay','cat','dog','xyz']
+
+
+a=['Xyz','abhay','dog','cat']
+a.sort()
+print(a)
+
+Output:
+['Xyz','abhay','cat','dog']
+
+When list of strings are sorted alphabetically they are sorted according to ascii values. The ascii value is unique positive integer value which is predefined for a character.
+Every character has fixed ascii value associated with it. The following are ascii values:
+ascii value
+'a'-'z':97-122
+'A'-'Z':65-90
+'0'-'9':48-57
+
+Because 'X' has smaller ascii value than 'a','c','d', so the 'Xyz' has come at 1st position when we sorted list in ascending order
+
+
+
+
+
+a=[11,2,14.9,5,True,False]
+a.reverse()
+print(a)
+
+Output:
+[False,True,5,14.9,2,11]
+
+
+
+
+7. Comparisn of 2 lists
+a=[11,2,8,'abc',21]
+b=[11,2,8,'abc',21]
+c=[11,8,2,'abc',21]
+print(a==b)...True
+print(b==c)...False
+
+print(a is b)...False
+print(b is c)...False
+
+print(a is not b)...True
+
+print(id(a),id(b))
+is keyword in python checks if the RAM memory locations of variables a and b are same or not. For mutable data type like list, if we have 2 lists with same values but their RAM memory locations are always different. So a,b will have different RAM memory locations, so a is b gives False.
+
+id() is predefined function in Python and it returns address of RAM memory location of the variable. So a and b will be allocated different RAM memory locations and their addresses will be displayed as different.
+
+
+
+
+
+8. Checking if element is present in list:
+a=[11,2,8,'abc',21,19,15]
+print('abc' in a)...True
+print('abc' not in a)....False
+print(29 in a)....False
+print(29 not in a)...True
+
+
+
+
+9. What is output of?
+a=[11,2,'abc',21,5]
+print(a*3)
+
+Output:
+[11,2,'abc',21,5,11,2,'abc',21,5,11,2,'abc',21,5]
+
+
+
+10. Nested list
+a=[11,8,5,[23,19,27,[14,17,29,'abc'],31,45],57]
+print(a[2])...5
+print(a[-3])....5
+print(a[4])...57
+print(a[-1])...57
+print(a[3][0])...23
+print(a[-2][-6])...23
+print(a[3][-6])...23
+print(a[-2][0])...23
+print(a[3][4])...31
+print(a[3][-2])...31
+print(a[3][2])...27
+print(a[-2][-3])..27
+print(a[3][3][0])...14
+print(a[-2][-3][-4])...14
+print(a[3][-3][1])...17
+
+
+
+
+Question:
+a=[11,2,8,9]
+b=[14,16,18]
+What is difference between a+b and a.append(b)
+Solution:
+a+b returns new list [11,2,8,9,14,16,18] containing elements of a followed by elements of b. There is no change in a or b.
+
+a.append(b) adds list b as nested list inside a. List a is [11,2,8,9,[14,16,18]]
+
+
+
+
+
+
+
+11. Creating copy of list
+A. Shallow copy:
+It is a copy of a list where if we change 1 list it is seen in other list.
+e.g.
+a=[11,2,8,9,'abc']
+b=a
+a.append(29)
+b.insert(2,45)
+print(a,b)
+
+Here b=a creates a shallow copy of list a and stores in b. So if we change list a it is seen in b and if we change b it is seen in a. Both a and b have same RAM memory location.
+
+
+B. Deep copy
+It is a copy of a list where if we change 1 list it is not seen in other list.
+
+a=[11,2,8,9,'abc']
+b=a.copy()
+a.append(29)
+print(a,b)
+
+Here b=a.copy() creates a deep copy of list a and stores in b. So if we change list a it is not seen in b and if we change b it is not seen in a. Both a and b have different RAM memory location.
+
+
+
+
+
+12. min(),max(),sum()
+a=[11,2,8,9,True,False,14.9]
+print(min(a))...False
+print(max(a))...14.9
+print(sum(a))....45.9
+
+
+
+
+
+
+
+
+
