@@ -1,0 +1,113 @@
+//Exam preparation
+
+// CREATE(c1:customer{name:'rahul', age:22 ,city:'pune'}),
+// (c2:customer{name:'priya', age:25 ,city:'mumbai'}),
+// (c3:customer{name:'amit', age:28 ,city:'delhi'}),
+// (c4:customer{name:'sneha', age:23 ,city:'pune'})
+
+// return c1,c2,c3,c4
+
+// CREATE(p1:product{name:'laptop', price:55000 ,category:'Electonics'}),
+// (p2:product{name:'mobile', price:25000 ,category:'Electonics'}),
+// (p3:product{name:'shoes', price:3000 ,category:'Fashion'}),
+// (p4:product{name:'watch', price:5000 ,category:'Accessories'})
+
+// --------creating relationship between rahul and products--------
+// MATCH(c1:customer{name:'rahul'}),
+// (p1:product{name:'laptop'}),
+// (p2:product{name:'mobile'})
+// CREATE (c1)-[:Purchased{Date:Date("2026-12-11"), Quantity:5}]->(p1)
+// CREATE (c1)-[:Purchased{Date:Date("2026-12-11"), Quantity:3}]->(p2)
+
+//--------priya purchasd shoes--------
+// MATCH(c2:customer{name:'priya'}),
+// (p3:product{name:'shoes'})
+// CREATE (c2)-[:Purchased{Date:Date("2026-12-11"), Quantity:1}]->(p3)
+
+
+//--------Amit purchased laptop and watch--------
+// MATCH(c3:customer{name:'amit'}),
+// (p1:product{name:'laptop'}),
+// (p4:product{name:'watch'})
+// CREATE (c3)-[:Purchased{Date:Date("2026-12-11"), Quantity:2}]->(p1)
+// CREATE (c3)-[:Purchased{Date:Date("2026-12-11"), Quantity:5}]->(p4)
+
+
+//--------sneha purchased mobile and shoes--------
+// MATCH(c4:customer{name:'sneha'}),
+// (p2:product{name:'mobile'}),
+// (p3:product{name:'shoes'})
+// CREATE (c4)-[:Purchased{Date:Date("2026-12-11"), Quantity:1}]->(p2)
+// CREATE (c4)-[:Purchased{Date:Date("2026-12-11"), Quantity:4}]->(p3)
+
+// -----find all products purchased by rahul---------
+// MATCH (a:customer{name:'rahul'})-[:Purchased]->(b:product)
+// RETURN b.name
+
+// ------only to show 1 product purchased by rahul--------
+// MATCH(a:Customer{name:"Rahul"})-[:Purchased]->(b:Product{name:"Laptop"})
+// return b.name
+
+// --------find all customers who purchased laptop--------
+// MATCH(a:product{name:'laptop'})<-[:Purchased]-(b:customer)
+// return b.name
+
+// --------find all customers living in --------
+// --------first approach--------
+// MATCH(a:customer{city:"pune"})
+// return a.name
+
+// --------second approach--------
+// MATCH(a:customer)
+// WHERE a.city="pune"
+// return a.name
+
+
+// -------- find all products whose price is greater than 10000 --------
+// MATCH(a:product)
+// WHERE a.price>10000
+// RETURN a.name
+
+// --------find all customers who purchased product from electronics category--------
+// MATCH (a:customer)-[:Purchased]->(b:product{category:"Electonics"})
+// return DISTINCT a.name
+
+// --------find products under Electronics category--------
+// MATCH(a:product)
+// WHERE a.category="Electonics"
+// return a.name
+
+//--------/find customers who purchased more than one product/--------
+// match (a:customer)-[c:Purchased]->(b:product)
+// where c.Quantity > 1
+// return DISTINCT a.name
+
+
+//--------/find the most expensic=ve product/--------
+// match (a:product)
+// WITH max(a.price) as expensive
+// RETURN expensive
+
+//-------- OR --------
+MATCH(a:product)
+RETURN (a.price) as expensive , a.name as name
+ORDER BY a.price DESC
+LIMIT 1
+
+//-------- Find customer who haven't purchased any product --------
+// MATCH(a:customer)
+// WHERE not (a)-[:Purchased]->()
+// RETURN a.name
+
+
+
+
+
+
+
+
+
+
+
+
+
