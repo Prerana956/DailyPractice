@@ -32,5 +32,5 @@ def merge_sort(arr):
 
 arr = [28, 17, 44, 5, 10, 81, 11]
 
-print(merge_sort(arr))
+print("sorted array:",merge_sort(arr))
         
