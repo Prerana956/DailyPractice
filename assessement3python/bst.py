@@ -49,25 +49,33 @@ def postorder(root):
 
 #delation in bst
 def delete(root,key):
+
     if root == None:
         return None
+    
     if key < root.data:
         root.left = delete(root.left,key)
+
     elif key > root.data:
         root.right = delete(root.right,key)
+
     else:
         if root.left == None and root.right == None:
             return None
+        
         elif root.left == None:
             return root.right
+        
         elif root.right == None:
             return root.left
+        
         else:
             current = root.left
             while current.right!=None:
                 current=current.right
             root.data = current.data
             root.left = delete(root.left,current.data)
+            
         return root
 
 #minimum value in bst
