@@ -1,0 +1,1 @@
+# Stack follows LIFO – Last In, First Out.

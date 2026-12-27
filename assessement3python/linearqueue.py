@@ -1,6 +1,7 @@
 
 # LINEAR QUEUE USING LINKED LIST
 # Linear Queue: Insert at rear, delete from front.
+#fifo first in first out
 class Node:
     def __init__(self, data):
         self.data = data
