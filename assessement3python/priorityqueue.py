@@ -1,5 +1,11 @@
+#priority queue:-
+#Enqueue – inserts according to priority.
+#Dequeue – removes the highest-priority element.
+#Peek – displays the next element
 
-# Node class
+
+# PRIORITY QUEUE
+
 class Node:
     def __init__(self, data, priority):
         self.data = data
@@ -7,101 +13,116 @@ class Node:
         self.next = None
 
 
-# Priority Queue class
-class PriorityQueue:
+class priorityQueue:
     def __init__(self):
         self.front = None
 
-    # 1. Insert element
+    # ENQUEUE (INSERT)
     def enqueue(self, data, priority):
-        newnode = Node(data, priority)
+        new_node = Node(data, priority)
 
-        if self.front is None or priority < self.front.priority:
-            newnode.next = self.front
-            self.front = newnode
+        if self.front == None:
+            self.front = new_node
+
+        elif priority < self.front.priority:
+            new_node.next = self.front
+            self.front = new_node
 
         else:
             current = self.front
 
-            while current.next is not None and current.next.priority <= priority:
+            while current.next != None and priority >= current.next.priority:
                 current = current.next
 
-            newnode.next = current.next
-            current.next = newnode
+            new_node.next = current.next
+            current.next = new_node
 
-        print("Element inserted")
+        print("Element added successfully!")
 
-    # 2. Delete element
+    # DEQUEUE (DELETE)
     def dequeue(self):
-        if self.front is None:
-            print("Queue is empty")
-        else:
-            print("Deleted element:", self.front.data)
-            self.front = self.front.next
+        if self.front == None:
+            print("Queue is empty!")
+            return
 
-    # 3. Peek
+        print("Deleted:", self.front.data)
+        self.front = self.front.next
+
+    # PEEK
     def peek(self):
-        if self.front is None:
-            print("Queue is empty")
+        if self.front == None:
+            print("Queue is empty!")
         else:
-            print("Highest priority element:", self.front.data)
+            print("Next element:", self.front.data)
+            print("Priority:", self.front.priority)
 
-    # 4. Display
+    # SEARCH
+    def search(self, data):
+        current = self.front
+
+        while current != None:
+            if current.data == data:
+                print("Found:", current.data)
+                return
+            current = current.next
+
+        print("Not found!")
+
+    # DISPLAY
     def display(self):
-        if self.front is None:
-            print("Queue is empty")
-        else:
-            current = self.front
+        current = self.front
 
-            while current is not None:
-                print(current.data, "Priority:", current.priority)
-                current = current.next
+        if current == None:
+            print("Queue is empty!")
+            return
 
-    # 5. Count
+        while current != None:
+            print(current.data, end=" ")
+            current = current.next
+
+    # COUNT
     def count(self):
         current = self.front
         total = 0
 
-        while current is not None:
+        while current != None:
             total += 1
             current = current.next
 
-        print("Total elements:", total)
+        print("Total:", total)
 
 
-# Main program
-pq = PriorityQueue()
+# MAIN PROGRAM
+pq = priorityQueue()
 
 while True:
-    print("\n----- PRIORITY QUEUE MENU -----")
-    print("1. Insert")
-    print("2. Delete")
-    print("3. Peek")
-    print("4. Display")
-    print("5. Count")
-    print("6. Exit")
+    print("\n1.Insert  2.Delete  3.Peek")
+    print("4.Search  5.Display  6.Count  7.Exit")
 
-    choice = int(input("Enter your choice: "))
+    ch = int(input("Enter choice: "))
 
-    if choice == 1:
+    if ch == 1:
         data = input("Enter data: ")
         priority = int(input("Enter priority: "))
         pq.enqueue(data, priority)
 
-    elif choice == 2:
+    elif ch == 2:
         pq.dequeue()
 
-    elif choice == 3:
+    elif ch == 3:
         pq.peek()
 
-    elif choice == 4:
+    elif ch == 4:
+        data = input("Enter data: ")
+        pq.search(data)
+
+    elif ch == 5:
         pq.display()
 
-    elif choice == 5:
+    elif ch == 6:
         pq.count()
 
-    elif choice == 6:
-        print("Program ended!")
+    elif ch == 7:
         break
 
     else:
