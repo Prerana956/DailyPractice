@@ -1,4 +1,4 @@
-
+# Stack follows LIFO – Last In, First Out
 # Stack class
 class Stack:
     def __init__(self):
